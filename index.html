@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NewsPage</title>
+  <meta name="description" content="NewsPage template: News Article (home), Editorial, Daily Comics, Fashion, Entertainment, Sports">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Icon (optional) -->
+  <link rel="icon" href="data:,"><!-- replace with /path/to/favicon.ico -->
+
+  <style>
+    /* ---------- BASE ---------- */
+    :root{
+      --accent:#d62828;
+      --muted:#6b7280;
+      --bg:#0f1724;
+      --card:#ffffff;
+      --page-bg:#f7f8fa;
+      --max-width:1200px;
+      font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, 'Helvetica Neue', Arial;
+    }
+    html,body{height:100%;}
+    body{
+      margin:0; background:var(--page-bg); color:#0b1220; -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale; line-height:1.45;
+    }
+    a{color:inherit; text-decoration:none}
+
+    /* ---------- LAYOUT ---------- */
+    .container{max-width:var(--max-width); margin:0 auto; padding:0 18px}
+    header.site-header{background:linear-gradient(180deg,var(--bg),#102032); color:#fff; position:sticky; top:0; z-index:50; box-shadow:0 6px 20px rgba(2,6,23,0.2)}
+    .topbar{display:flex; align-items:center; justify-content:space-between; padding:10px 0}
+    .brand{display:flex; align-items:center; gap:12px}
+
+    .brand .logo {
+  width:auto;
+  height:auto;
+  background:none; /* remove colored box */
+  border-radius:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.brand .logo img {
+  height:40px; /* adjust as needed */
+  width:auto;
+  object-fit:contain;
+}
+
+
+
+    .brand h1{font-size:18px; margin:0; letter-spacing:0.4px}
+    nav.main-nav{display:flex; gap:14px; align-items:center}
+    nav.main-nav a{padding:10px 12px; border-radius:6px; font-weight:600}
+    nav.main-nav a:hover{background:rgba(255,255,255,0.06)}
+    .search-bar{display:flex; align-items:center; gap:8px}
+    .search-bar input{padding:8px 10px; border-radius:8px; border:none; outline:none; min-width:180px}
+    .search-bar button{background:transparent; border:1px solid rgba(255,255,255,0.12); color:#fff; padding:8px 10px; border-radius:8px}
+
+    /* ---------- HERO / GRID ---------- */
+    .hero{display:grid; grid-template-columns: 2fr 1fr; gap:18px; margin:18px 0}
+    .hero .lead{background:#fff; border-radius:10px; overflow:hidden; display:flex; flex-direction:column}
+    .lead img{width:100%; height:320px; object-fit:cover; display:block}
+    .lead .meta{padding:18px}
+    .lead h2{margin:0 0 8px; font-size:22px}
+    .lead p.lead-desc{margin:0;color:var(--muted)}
+
+    .side-list{display:flex; flex-direction:column; gap:12px}
+    .side-card{background:#fff; padding:10px; border-radius:10px; display:flex; gap:10px; align-items:center}
+    .side-card img{width:110px; height:74px; object-fit:cover; border-radius:8px}
+    .side-card h4{margin:0; font-size:15px}
+    .side-card p{margin:4px 0 0; color:var(--muted); font-size:13px}
+
+    /* ---------- SECTION ---------- */
+    section.grid{display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; margin-bottom:20px}
+    .article-card{background:#fff; border-radius:10px; overflow:hidden; box-shadow:0 6px 18px rgba(15,20,36,0.04)}
+    .article-card img{width:100%; height:160px; object-fit:cover}
+    .article-card .body{padding:12px}
+    .article-card h3{margin:0 0 8px; font-size:16px}
+    .article-card p{margin:0; color:var(--muted); font-size:14px}
+
+    /* ---------- ARTICLE VIEW ---------- */
+    .article-view{background:#fff; padding:22px; border-radius:12px}
+    .article-view .kicker{font-weight:700; color:var(--accent); font-size:13px}
+    .article-view h1{margin-top:6px; font-size:28px}
+    .byline{color:var(--muted); font-size:13px; margin-bottom:14px}
+    .article-body img{max-width:100%; display:block; margin:14px 0; border-radius:8px}
+    .article-body p{font-size:16px; color:#081023}
+
+    /* ---------- NAV ACTIVE ---------- */
+    nav.main-nav a.active{background:rgba(255,255,255,0.08); color:#fff}
+
+    /* ---------- SIDEBAR ---------- */
+    .layout{display:grid; grid-template-columns: 2fr 320px; gap:18px; align-items:start; margin-bottom:40px}
+    .sidebar .widget{background:#fff; padding:14px; border-radius:10px; margin-bottom:14px}
+    .trending li{padding:8px 0; border-bottom:1px dashed #eee}
+
+    /* ---------- FOOTER ---------- */
+    footer.site-footer{padding:26px 0; color:#111; background:transparent}
+    .footer-grid{display:flex; gap:18px; justify-content:space-between; flex-wrap:wrap}
+    .copyright{color:var(--muted)}
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width:1000px){
+      .container{padding:0 14px}
+      .hero{grid-template-columns: 1fr}
+      section.grid{grid-template-columns: repeat(2,1fr)}
+      .layout{grid-template-columns: 1fr}
+      .sidebar{order:2}
+    }
+    @media (max-width:600px){
+      nav.main-nav{display:none}
+      .mobile-nav-toggle{display:block}
+      .hero .lead img{height:200px}
+      section.grid{grid-template-columns:1fr}
+    }
+
+    /* ---------- UTILS ---------- */
+    .muted{color:var(--muted)}
+    .badge{padding:6px 8px; background:rgba(0,0,0,0.05); border-radius:8px; font-weight:700}
+    .button{display:inline-block; padding:10px 14px; border-radius:8px; background:var(--accent); color:#fff; font-weight:700}
+
+    /* small helpers for the editor */
+    .editable-hint{font-size:12px; color:#7b7f88; margin-top:6px}
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container topbar">
+      <div class="brand">
+        
+<div class="logo"><img src="global.png" alt="Global News"></div>
+<div>
+<h1>Global News</h1>
+
+
+
+          <div style="font-size:12px;color:rgba(255,255,255,0.75);">Breaking • Reliable • Local</div>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Main Navigation">
+        <a href="#" data-page="news" class="nav-link active">News Article</a>
+        <a href="#" data-page="editorial" class="nav-link">Editorial</a>
+        <a href="#" data-page="comics" class="nav-link">Daily Comics</a>
+        <a href="#" data-page="fashion" class="nav-link">Fashion</a>
+        <a href="#" data-page="entertainment" class="nav-link">Entertainment</a>
+        <a href="#" data-page="sports" class="nav-link">Sports</a>
+      </nav>
+
+      <div class="search-bar">
+        <input id="searchInput" placeholder="Search articles, keywords...">
+        <button id="searchBtn" aria-label="Search">Search</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="app">
+
+    <section id="page-news" class="page" aria-labelledby="news-heading">
+
+      <div class="hero" role="region" aria-label="Top stories">
+        <div class="lead article-view">
+          <img src="ghost.jpg" alt="Lead story image" id="leadImage">
+          <div class="meta">
+            <div class="kicker">Top Story</div>
+            <h2 id="leadTitle">Budget Cuts and Corruption in Philippine Flood‑Control Projects</h2>
+            <div class="byline">Byline: <strong id="leadAuthor">Manila, Philippines</strong> • <span id="leadDate">Nov 8, 2025</span></div>
+            <p class="lead-desc" id="leadExcerpt">With billions allocated for flood defences, Filipinos demand accountability as investigations reveal substandard works and “ghost” projects.</p>
+            <div style="margin-top:12px"><a class="button" data-action="open-article" data-id="lead">Read Full Story</a></div>
+            <div class="editable-hint"></div>
+          </div>
+        </div>
+
+        <aside class="side-list" aria-label="More top stories">
+          <article class="side-card" tabindex="0">
+            <img src="bato.jpg" alt="Side story 1">
+            <div>
+              <h4>Senator Bato Receives Arrest Warrant Over Corruption Allegations</h4>
+              <p class="muted">Lawmakers and citizens react as legal action intensifies over flood‑control project scams.</p>
+            </div>
+          </article>
+
+          <article class="side-card" tabindex="0">
+            <img src="flood.jpg" alt="Side story 2">
+            <div>
+              <h4>Heavy Rains Cause Widespread Flooding in Metro Manila</h4>
+              <p class="muted">Streets and communities submerged as monsoon rains hit the capital region.</p>
+            </div>
+          </article>
+
+          <article class="side-card" tabindex="0">
+            <img src="super.jpeg" alt="Side story 3">
+            <div>
+              <h4>Breaking: New Typhoon Early Warning System Launched Nationwide</h4>
+              <p class="muted">Authorities promise faster alerts and safer evacuations ahead of the storm season.</p>
+            </div>
+          </article>
+        </aside>
+      </div>
+
+      <div class="layout">
+        <div>
+          <section class="grid" aria-label="Latest articles">
+            <article class="article-card" tabindex="0">
+              <img src="walangpasok.jpg">
+              <div class="body">
+                <h3>Walang Pasok - Nov 10 Monday Suspension</h3>
+                <p class="muted">Classes and government offices are suspended on Monday, November 10 due to inclement weather.</p>
+              </div>
+            </article>
+
+            <article class="article-card" tabindex="0">
+              <img src="marcos.jpeg">
+              <div class="body">
+                <h3>Marcos Jr. Urges Public to Be Calm but Not Complacent Ahead of ‘Uwan’
+</h3>
+                <p class="muted">The President calls for vigilance as heavy rains approach, stressing preparation over panic.</p>
+              </div>
+            </article>
+
+            <article class="article-card" tabindex="0">
+              <img src="signal.png">
+              <div class="body">
+                <h3>Signal No. 5 Warning
+</h3>
+                <p class="muted">Authorities issue the highest storm warning as typhoon conditions intensify across affected areas.
+
+</p>
+              </div>
+            </article>
+          </section>
+
+          <div id="articleDetail" style="display:none; margin-bottom:20px">
+            <div class="article-view">
+              <div class="kicker">Feature</div>
+              <h1 id="detailTitle">Full article title</h1>
+              <div class="byline">By <strong id="detailAuthor">Reporter Name</strong> • <time id="detailDate">Nov 8, 2025</time></div>
+              <div class="article-body" id="detailBody">
+                <p>The Philippine government has announced major cuts to the national budget for flood‑control infrastructure, as a sweeping corruption investigation uncovers widespread anomalies in dozens of projects meant to protect communities from devastating floods.</p> <img src="government.jpg"=-20 alt="Article inserted image"> <p>In recent months, the Department of Public Works and Highways (DPWH) and other agencies have come under heavy scrutiny for flood‑control works that are reportedly incomplete, poorly constructed or never built despite being marked “completed”.</p> <p>For example, in a riverside community in Bulacan, a steel‑sheet embankment marked as finished in 2024 only began actual construction in August 2025 — long after the local residents expected protection from rising floods.</p> <p>Corruption allegations are mounting. Former engineers told a former Senate Blue Ribbon Committee that many flood‑control projects were intentionally built substandard and contracts overpriced to allow large kickbacks to legislators and private contractors. </p> <p>The scandal has ignited citizen protests across the country. On September 21, 2025 thousands marched in Manila and other cities demanding transparency, an event dubbed the “Trillion Peso March”. </p> <p>In response to the growing crisis, President Ferdinand R. Marcos Jr.’s administration announced that no new funding will be allocated for flood‑control projects in the 2026 national budget until investigations conclude and reforms are in place. </p> <p>Officials argue the budget cuts will force stricter oversight, better project alignment with flood‑hazard maps, and higher transparency. Critics warn that halting major flood‑control works now may leave vulnerable communities exposed when the next typhoon or monsoon arrives.</p> <p>One resident, living in a house twice flooded in recent years, said: “We were promised a wall to protect us. But when the rains came it failed again.”</p> <p>Experts are calling for a shift from purely structural solutions (walls, embankments) to a more holistic flood‑risk approach including improved warning systems, nature‑based solutions (wetlands, retention basins), and community engagement. </p> <p>As the Philippines grapples with stronger storms and rising sea‑levels, the flood‑control project scandal serves as a test of whether public infrastructure can withstand climate risks and corruption. The eyes of the nation — and the world — are watching.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <aside class="sidebar">
+          <div class="widget">
+            <h4>Trending</h4>
+            <ul class="trending" style="list-style:none;padding:0;margin:8px 0 0">
+              <li><strong>1.</strong> Flood updates in Metro — <span class="muted">Nov 8</span></li>
+              <li><strong>2.</strong> New policy announced — <span class="muted">Nov 8</span></li>
+              <li><strong>3.</strong> Celebrity feature — <span class="muted">Nov 7</span></li>
+            </ul>
+          </div>
+
+          <div class="widget">
+            <h4>Newsletter</h4>
+            <p class="muted">Stay updated! Subscribe now for the latest news straight to your inbox.</p>
+            <input placeholder="Your email" style="width:100%;padding:10px;border-radius:8px;border:1px solid #eee;margin-top:8px">
+            <div style="margin-top:8px"><a class="button">Subscribe</a></div>
+          </div>
+
+          <div class="widget">
+            <h4>Advertisement</h4>
+            <div style="width:300px; height:250px; border-radius:8px; background:linear-gradient(180deg,#f3f4f6,#fff); display:flex; align-items:center; justify-content:center;">
+              <img src="jollibee.jpg" width="300" height="250" style="border-radius:8px;" />
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+
+
+    <!-- PAGE: Editorial -->
+    <section id="page-editorial" class="page" style="display:none">
+      <div style="margin:18px 0">
+        <h2 id="editorial-heading">Editorial</h2>
+        <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:12px">
+          <article class="article-card" style="width:100%">
+            <img src="senate.jpg">
+            <div class="body">
+              <h3>Opinion: Corruption and Delays in the Philippines’ Flood Control Projects</h3>
+
+
+              <p class="muted">Quick excerpt. To edit: change the image src and the inner text here.</p>
+            </div>
+          </article>
+
+
+
+          <div style="width:100%; background:#fff; padding:16px; border-radius:10px">
+            <h3>Editor’s Commentary</h3>
+            <p class="muted">The recent investigations into the Philippines’ flood control projects reveal a troubling mix of corruption, mismanagement, and delayed construction. Communities that should have been protected from seasonal floods remain at risk, while billions of pesos are reportedly misused or tied up in “ghost” projects.</p>
+
+<blockquote class="muted">
+  “We were promised protection, but our neighborhoods still flood every rainy season.”
+  — said one affected resident, highlighting the urgent need for accountability.
+</blockquote>
+
+
+
+
+	<p class="muted"> <em>As climate risks increase, the government must implement stricter oversight, transparent reporting, and prioritize the safety of citizens over political and financial interests.</em>
+</p>
+	<p class="muted">This editorial calls for citizens, lawmakers, and agencies to demand reforms and ensure that public funds genuinely protect communities rather than line private pockets.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+    <!-- PAGE: Daily Comics -->
+<section id="page-comics" class="page" style="display:none">
+  <div style="margin:18px 0">
+    <h2>Comics (November 8, 2025)</h2>
+    
+
+    <div class="comic-slideshow" style="position:relative; max-width:100%; margin-top:12px; border-radius:10px; overflow:hidden; background:#fff; padding:16px;">
+      <!-- Slides -->
+      <img class="comic-slide" src="comic1.jpg" alt="Comic 1" style="width:100%; height:auto; display:block; border-radius:8px;">
+      <img class="comic-slide" src="comic2.jpg" alt="Comic 2" style="width:100%; height:auto; display:none; border-radius:8px;">
+      <img class="comic-slide" src="comic3.jpg" alt="Comic 3" style="width:100%; height:auto; display:none; border-radius:8px;">
+	<img class="comic-slide" src="comic4.jpg" alt="Comic 4" style="width:100%; height:auto; display:none; border-radius:8px;">
+
+      <!-- Navigation buttons -->
+      <button class="prev" style="position:absolute; top:50%; left:10px; transform:translateY(-50%); background:rgba(0,0,0,0.3); border:none; color:#fff; padding:8px 12px; border-radius:50%; cursor:pointer;">&#10094;</button>
+      <button class="next" style="position:absolute; top:50%; right:10px; transform:translateY(-50%); background:rgba(0,0,0,0.3); border:none; color:#fff; padding:8px 12px; border-radius:50%; cursor:pointer;">&#10095;</button>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  let slideIndex = 0;
+  const slides = document.querySelectorAll('.comic-slide');
+  const totalSlides = slides.length;
+
+  function showSlide(index) {
+    slides.forEach((slide, i) => slide.style.display = (i === index ? 'block' : 'none'));
+  }
+
+  document.querySelector('.prev').addEventListener('click', () => {
+    slideIndex = (slideIndex - 1 + totalSlides) % totalSlides;
+    showSlide(slideIndex);
+  });
+
+  document.querySelector('.next').addEventListener('click', () => {
+    slideIndex = (slideIndex + 1) % totalSlides;
+    showSlide(slideIndex);
+  });
+
+  // Auto slideshow (optional)
+  setInterval(() => {
+    slideIndex = (slideIndex + 1) % totalSlides;
+    showSlide(slideIndex);
+  }, 5000); // change every 5 seconds
+
+  // Initial display
+  showSlide(slideIndex);
+</script>
+
+
+
+
+
+
+
+
+
+    <!-- PAGE: Fashion -->
+    <section id="page-fashion" class="page" style="display:none">
+      <div style="margin:18px 0">
+        <h2>Fashion & Beauty</h2>
+
+
+    
+        <div class="grid" style="margin-top:12px">
+          <article class="article-card">
+            <img src="street.jpg" alt="Fashion 1">
+            <div class="body"><h3>Street Style: Manila Moves</h3><p class="muted">Young Filipinos mix thrift finds with bold prints for an effortless city look.</p></div>
+          </article>
+
+          <article class="article-card">
+            <img src="runway.png" alt="Fashion 2">
+            <div class="body"><h3>Runway Spotlight: Homegrown Designers Take Flight</h3><p class="muted">Local talents showcase Philippine flair on global catwalks and redefining couture.</p></div>
+          </article>
+
+          <article class="article-card">
+            <img src="trend.png" alt="Fashion 3">
+            <div class="body"><h3>Beauty & Trends: What’s Hot This Season</h3><p class="muted">From glossy lips to sustainable fabrics, discover the latest must-haves for your wardrobe.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+
+
+
+
+
+
+
+    <!-- PAGE: Entertainment -->
+    <section id="page-entertainment" class="page" style="display:none">
+      <div style="margin:18px 0">
+        <h2>Entertainment</h2>
+               <div class="grid" style="margin-top:12px">
+          <article class="article-card"><img src="quezon.jpg" alt="ent1"><div class="body"><h3>Quezon’ Reframes a Legend: Ambition, Myth & the Making of a Nation</h3><p class="muted">The film “Quezon” offers a bold and layered portrait of Manuel L. Quezon that isn’t content with hero-worship. Instead, it explores the sharp edges of power, myth-making and national identity—packaging one of the Philippines’ most familiar figures as both builder of a nation and architect of his own legend. With the slick production values of TBA Studios and a standout turn by Jericho Rosales, the film invites audiences to revisit history not just as fact, but as story.</p></div></article>
+
+          <article class="article-card"><img src="celebrity.jpg" alt="ent2"><div class="body"><h3>Inside the Spotlight: A Candid Talk with Filipina Star Heart Evangelista</h3><p class="muted">In this exclusive interview, Heart Evangelista opens up about the highs and lows of fame, the balancing act between craft and identity, and how she chooses to rewrite the narrative on her own terms. From early career beginnings to navigating the glare of the public eye, she shares candid insights and the lessons that have shaped her journey.</p></div></article>
+          <article class="article-card"><img src="tv.png" alt="ent3"><div class="body"><h3>TV Powerhouse: Why ‘Kapuso Mo, Jessica Soho’ Dominated the Ratings in 2024</h3><p class="muted">Celebrating its 20th year, Kapuso Mo, Jessica Soho (KMJS) reaffirmed its position as the Philippines’ most-watched TV programme in 2024. With compelling storytelling, investigative depth and a digital footprint reaching billions, the show underscores how traditional television can still command audiences — especially when it evolves with the times.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+    <!-- PAGE: Sports -->
+
+    <section id="page-sports" class="page" style="display:none">
+      <div style="margin:18px 0">
+        <h2>Sports</h2>
+       
+        <div class="grid" style="margin-top:12px">
+          <article class="article-card"><img src="match.jpg" alt="sport1"><div class="body"><h3>Thriller at Kick-Off: How the Final Minutes Changed Everything</h3><p class="muted">In a match full of momentum swings and dramatic moments, the final minutes proved decisive as one side seized the advantage when it mattered most. Both teams came into the game with plenty of confidence and attacking intent, but it was the smaller details — a quick counter, a missed mark, a keeper’s save — that ultimately made the difference. Fans will be talking about that goal in the 88th minute for weeks to come, and the momentum shift could well influence both sides’ approaches moving forward.</p></div></article>
+
+          <article class="article-card"><img src="carlos.jpg" alt="sport2"><div class="body"><h3>Champion in the Making: Carlos Yulo’s Ascent to Global Gymnastics Glory</h3><p class="muted">From Manila’s local gyms to the world’s biggest stage, Carlos Yulo has emerged as a beacon of Filipino athletic excellence. With back-to-back world titles and a historic double gold at the 2024 Paris Olympics, his dedication, precision, and bold ambition are rewriting what’s possible for gymnastics in the Philippines. Alongside his triumphs on floor and vault, Yulo’s journey—marked by rigorous training in Japan, strategic coaching changes, and unwavering focus—shows the makings of a true champion whose story still has many pages left to write.</p></div></article>
+
+
+          <article class="article-card"><img src="fixtures.jpg" alt="sport3"><div class="body"><h3>What’s Next: Key Fixtures You Can’t Miss</h3><p class="muted">The calendar is heating up with several high-stakes clashes on the horizon. Whether it’s rivalry renewals, title-chasing encounters or clubs battling to change their fortunes, the next stretch of fixtures promises drama, intensity and significance. Fans should mark their diaries now — not just for the kick-offs, but for the storylines that will unfold. Will the favourites maintain form? Can underdogs rise? The upcoming games hold answers.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>NewsPage</strong>
+        <div class="muted" style="margin-top:6px">© <span id="year">2025</span> NewsPage. All rights reserved.</div>
+      </div>
+      <div class="muted">Privacy • Terms • Contact</div>
+    </div>
+  </footer>
+
+  <script>
+    // ---------- Simple single-file page router ----------
+    const links = document.querySelectorAll('.nav-link');
+    const pages = document.querySelectorAll('.page');
+    function showPage(id){
+      pages.forEach(p => p.style.display = (p.id === 'page-' + id) ? '' : 'none');
+      links.forEach(a => a.classList.toggle('active', a.dataset.page === id));
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+    links.forEach(l => l.addEventListener('click', (e)=>{ e.preventDefault(); showPage(l.dataset.page); }));
+
+    // Set initial page to 'news'
+    showPage('news');
+
+    // Search button demo (client-side): highlights text in titles (simple demo only)
+    document.getElementById('searchBtn').addEventListener('click', ()=>{
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      if(!q) return alert('Type a search term (demo).');
+      // naive search: find matching article titles and scroll to first match
+      const titles = Array.from(document.querySelectorAll('.article-card h3, .lead h2'));
+      const found = titles.find(t => t.textContent.toLowerCase().includes(q));
+      if(found){
+        found.scrollIntoView({behavior:'smooth', block:'center'});
+        found.style.background = 'linear-gradient(90deg, rgba(255,250,220,0.8), transparent)';
+        setTimeout(()=> found.style.background = 'transparent', 2000);
+      } else alert('No results found (demo).');
+    });
+
+    // Example: Open the sample full article when clicking the "Read Full Story" button
+    document.querySelectorAll('[data-action="open-article"]').forEach(btn => btn.addEventListener('click', ()=>{
+      // copy lead content to detail view (easy edit)
+      document.getElementById('detailTitle').textContent = document.getElementById('leadTitle').textContent;
+      document.getElementById('detailAuthor').textContent = document.getElementById('leadAuthor').textContent;
+      document.getElementById('detailDate').textContent = document.getElementById('leadDate').textContent;
+      // You may programmatically replace detail body HTML here if you want dynamic content.
+      document.getElementById('articleDetail').style.display = '';
+      // scroll to article detail
+      document.getElementById('articleDetail').scrollIntoView({behavior:'smooth', block:'start'});
+    }));
+
+    // Small helper: update footer year automatically
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Accessibility: Allow keyboard navigation to open article detail for side-cards
+    document.querySelectorAll('.side-card').forEach(card => card.addEventListener('keypress', (e)=>{
+      if(e.key === 'Enter') alert('Side card clicked (demo). Replace with navigation to article page.');
+    }));
+  </script>
+
+</body>
+</html>
